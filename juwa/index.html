@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/check.css">
+  <link rel="stylesheet" href="css/content.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,6 +37,7 @@
   <script src="js/main.js" defer></script>
   <script src="js/hero.js" defer></script>
   <script src="js/check.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -256,12 +258,163 @@
         </div>
       </div>
     </section>
-    <section id="prices" class="band-white"></section>
+    <section id="prices" class="band-white" aria-labelledby="prices-title">
+      <div class="wrap prices-grid">
+        <div class="prices-head">
+          <h2 id="prices-title">What it costs</h2>
+          <p>Two set prices. Everything else gets a clear quote after the free check, before any work starts.</p>
+        </div>
+        <ul class="menu">
+          <li class="menu-lead">
+            <div class="menu-line">
+              <h3><span>Small business website</span></h3>
+              <p class="menu-price">From R1,299</p>
+            </div>
+            <p class="menu-desc">A clean, mobile-friendly website with a contact button that goes to your WhatsApp.</p>
+          </li>
+          <li class="menu-lead">
+            <div class="menu-line">
+              <h3><span>Website check</span></h3>
+              <p class="menu-price">Free</p>
+            </div>
+            <p class="menu-desc">I look at your website or Google listing and send you a short list of what to fix.</p>
+          </li>
+          <li>
+            <div class="menu-line">
+              <h3><span>Website refresh</span></h3>
+              <p class="menu-price">Quoted</p>
+            </div>
+            <p class="menu-desc">Bring an outdated site up to date: new look, working menus and buttons, current info.</p>
+          </li>
+          <li>
+            <div class="menu-line">
+              <h3><span>Booking and order forms</span></h3>
+              <p class="menu-price">Quoted</p>
+            </div>
+            <p class="menu-desc">Customers fill in one form and you get one tidy message on WhatsApp.</p>
+          </li>
+          <li>
+            <div class="menu-line">
+              <h3><span>Google Business Profile <i>set-up</i></span></h3>
+              <p class="menu-price">Quoted</p>
+            </div>
+            <p class="menu-desc">Set up or tidy your Google listing so local customers can find and call you.</p>
+          </li>
+          <li>
+            <div class="menu-line">
+              <h3><span>Mobile apps</span></h3>
+              <p class="menu-price">Quoted</p>
+            </div>
+            <p class="menu-desc">Android and iPhone apps for your business, from idea to launch.</p>
+          </li>
+          <li>
+            <div class="menu-line">
+              <h3><span>Roomza for landlords</span></h3>
+              <p class="menu-price"><a href="#roomza">Ask for a demo</a></p>
+            </div>
+            <p class="menu-desc">My rentals app, for listing rooms and keeping tenant enquiries in one place.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
     <section id="roomza" class="band-emerald"></section>
     <section id="demos" class="band-paper"></section>
-    <section id="process" class="band-white"></section>
-    <section id="about" class="band-white"></section>
-    <section id="contact" class="band-deep"></section>
+    <section id="process" class="band-white" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title">From first message to live site</h2>
+        <ol class="branch">
+          <li>
+            <h3>Check</h3>
+            <p>I look at what you have now.</p>
+          </li>
+          <li>
+            <h3>Call</h3>
+            <p>A quick call about what you need.</p>
+          </li>
+          <li>
+            <h3>Quote</h3>
+            <p>A clear price before anything starts.</p>
+          </li>
+          <li>
+            <h3>Build</h3>
+            <p>I build it.</p>
+          </li>
+          <li>
+            <h3>Review</h3>
+            <p>You look it over and ask for changes.</p>
+          </li>
+          <li>
+            <h3>Live</h3>
+            <p>It goes online under your name.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="about" class="band-white" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-copy">
+          <h2 id="about-title">You deal with me, not a call centre.</h2>
+          <p class="about-lede">I'm Hamissi. I'm a software developer, and I used to lecture robotics and coding. Now I run Juwa Innovations, a small web and app studio in Durban.</p>
+          <p>I'll explain things in plain language, tell you what you don't need, and build the part that brings in work.</p>
+        </div>
+      </div>
+      <div class="about-mark">
+        <img src="assets/logo.svg" alt="" width="330" height="354" loading="lazy">
+      </div>
+    </section>
+    <section id="contact" class="band-deep" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <h2 id="contact-title" tabindex="-1">Tell me what you need.</h2>
+
+        <form class="contact-form" data-contact-js hidden>
+          <p class="contact-field">
+            <label for="contact-name">Your name</label>
+            <input type="text" id="contact-name" name="name" maxlength="80" autocomplete="name">
+          </p>
+          <p class="contact-field">
+            <label for="contact-business">Business name</label>
+            <input type="text" id="contact-business" name="business" maxlength="80" autocomplete="organization">
+          </p>
+          <p class="contact-field">
+            <label for="contact-need">What do you need?</label>
+            <span class="contact-select">
+              <select id="contact-need" name="need">
+                <option value="">Choose one</option>
+                <option>A new website</option>
+                <option>A website refresh</option>
+                <option>A booking or order form</option>
+                <option>Google Business Profile set-up</option>
+                <option>A mobile app</option>
+                <option>A Roomza demo</option>
+                <option>Not sure yet</option>
+              </select>
+            </span>
+          </p>
+          <p class="contact-field">
+            <label for="contact-details">Anything else?</label>
+            <textarea id="contact-details" name="details" rows="4" maxlength="600"></textarea>
+          </p>
+        </form>
+
+        <div class="contact-preview" data-contact-js hidden>
+          <div class="ticket">
+            <h3 class="ticket-title">What I'll receive</h3>
+            <p class="ticket-greeting">Hi Hamissi, I'd like to talk about a project.</p>
+            <dl class="ticket-rows">
+              <div><dt>Name</dt><dd data-preview="name"></dd></div>
+              <div><dt>Business</dt><dd data-preview="business"></dd></div>
+              <div><dt>I need</dt><dd data-preview="need"></dd></div>
+              <div class="row-long"><dt>Details</dt><dd data-preview="details"></dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="contact-send">
+          <p><a class="btn btn-primary" href="https://wa.me/27814892374?text=Hi%20Hamissi%2C%20I'd%20like%20to%20talk%20about%20a%20project.">Send on WhatsApp</a></p>
+          <p class="contact-direct">Or message <a href="https://wa.me/27814892374">081 489 2374</a> directly.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
