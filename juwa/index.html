@@ -20,6 +20,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/check.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,6 +35,7 @@
   <script src="js/messages.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/hero.js" defer></script>
+  <script src="js/check.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -108,7 +110,152 @@
         </div>
       </div>
     </section>
-    <section id="check" class="band-paper"></section>
+    <section id="check" class="band-paper" aria-labelledby="check-title">
+      <div class="wrap check-grid">
+        <div class="check-head">
+          <h2 id="check-title">Is your website doing its job?</h2>
+          <p class="check-intro" data-check-js hidden>Five quick questions. Every yes grows the tree.</p>
+        </div>
+
+        <div class="check-side">
+          <div class="check-tree">
+            <svg viewBox="-165 -2 330 354" width="330" height="354" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="check-g" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="20" y2="345"><stop offset="0" stop-color="#22774f"/><stop offset="0.55" stop-color="#17603f"/><stop offset="1" stop-color="#0e4630"/></linearGradient>
+                <linearGradient id="check-c" gradientUnits="userSpaceOnUse" x1="150" y1="40" x2="40" y2="230"><stop offset="0" stop-color="#f3c9ad"/><stop offset="0.45" stop-color="#e2a582"/><stop offset="1" stop-color="#c47f5b"/></linearGradient>
+              </defs>
+              <g class="leaf-group side-left is-grown" data-leaf="speed">
+                <g class="bare">
+                  <polyline points="-12,142 -30.9,109" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-58,30 -50,27 -40,50 -48,53" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-98,46 -46,58 -20,112 -70,98" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-138,86 -110,84 -92,112 -120,115" vector-effect="non-scaling-stroke"/>
+                </g>
+                <g transform="translate(-12 142)"><g class="grow"><g transform="translate(12 -142)">
+                  <polyline points="-12,142 -28,114" fill="none" stroke="url(#check-g)" stroke-width="10"/>
+                  <polygon points="-58,30 -50,27 -40,50 -48,53" fill="url(#check-g)"/>
+                  <polygon points="-98,46 -46,58 -20,112 -70,98" fill="none" stroke="url(#check-g)" stroke-width="15" stroke-linejoin="miter"/>
+                  <polygon points="-138,86 -110,84 -92,112 -120,115" fill="url(#check-g)"/>
+                </g></g></g>
+              </g>
+              <g class="leaf-group side-left is-grown" data-leaf="contact">
+                <g class="bare">
+                  <polyline points="-12,182 -50,166" vector-effect="non-scaling-stroke"/>
+                  <polyline points="-12,216 -60,195" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-148,150 -100,126 -48,166 -98,177" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-130,194 -84,180 -58,193 -106,207" vector-effect="non-scaling-stroke"/>
+                  <polygon points="-86,215 -66,210 -56,224 -77,227" vector-effect="non-scaling-stroke"/>
+                </g>
+                <g transform="translate(-12 199)"><g class="grow"><g transform="translate(12 -199)">
+                  <polyline points="-12,182 -50,166" fill="none" stroke="url(#check-g)" stroke-width="10"/>
+                  <polyline points="-12,216 -60,195" fill="none" stroke="url(#check-g)" stroke-width="9"/>
+                  <polygon points="-148,150 -100,126 -48,166 -98,177" fill="none" stroke="url(#check-g)" stroke-width="17" stroke-linejoin="miter"/>
+                  <polygon points="-130,194 -84,180 -58,193 -106,207" fill="url(#check-g)"/>
+                  <polygon points="-86,215 -66,210 -56,224 -77,227" fill="url(#check-g)"/>
+                </g></g></g>
+              </g>
+              <g class="leaf-group side-right is-grown" data-leaf="current">
+                <g class="bare">
+                  <polyline points="16,151 34.6,109.2" vector-effect="non-scaling-stroke"/>
+                  <polygon points="62,30 54,27 44,50 52,53" vector-effect="non-scaling-stroke"/>
+                  <polygon points="102,46 50,58 24,112 74,98" vector-effect="non-scaling-stroke"/>
+                  <polygon points="142,86 114,84 96,112 124,115" vector-effect="non-scaling-stroke"/>
+                </g>
+                <g transform="translate(16 142)"><g class="grow"><g transform="translate(-16 -142)">
+                  <polyline points="16,142 32,114" fill="none" stroke="url(#check-c)" stroke-width="10"/>
+                  <polygon points="62,30 54,27 44,50 52,53" fill="url(#check-c)"/>
+                  <polygon points="102,46 50,58 24,112 74,98" fill="none" stroke="url(#check-c)" stroke-width="15" stroke-linejoin="miter"/>
+                  <polygon points="142,86 114,84 96,112 124,115" fill="url(#check-c)"/>
+                </g></g></g>
+              </g>
+              <g class="leaf-group side-right is-grown" data-leaf="google">
+                <g class="bare">
+                  <polyline points="16,182 54,166" vector-effect="non-scaling-stroke"/>
+                  <polyline points="16,216 64,195" vector-effect="non-scaling-stroke"/>
+                  <polygon points="152,150 104,126 52,166 102,177" vector-effect="non-scaling-stroke"/>
+                  <polygon points="134,194 88,180 62,193 110,207" vector-effect="non-scaling-stroke"/>
+                  <polygon points="90,215 70,210 60,224 81,227" vector-effect="non-scaling-stroke"/>
+                </g>
+                <g transform="translate(16 199)"><g class="grow"><g transform="translate(-16 -199)">
+                  <polyline points="16,182 54,166" fill="none" stroke="url(#check-c)" stroke-width="10"/>
+                  <polyline points="16,216 64,195" fill="none" stroke="url(#check-c)" stroke-width="9"/>
+                  <polygon points="152,150 104,126 52,166 102,177" fill="none" stroke="url(#check-c)" stroke-width="17" stroke-linejoin="miter"/>
+                  <polygon points="134,194 88,180 62,193 110,207" fill="url(#check-c)"/>
+                  <polygon points="90,215 70,210 60,224 81,227" fill="url(#check-c)"/>
+                </g></g></g>
+              </g>
+              <g class="leaf-group side-left is-grown" data-leaf="phone">
+                <g class="bare">
+                  <path d="M0 6 L19 34 L4 72 L-4 72 L-19 34 Z M0 25 L-8 36 L0 54 L8 36 Z" vector-effect="non-scaling-stroke"/>
+                </g>
+                <g transform="translate(0 72)"><g class="grow"><g transform="translate(0 -72)">
+                  <path d="M0 6 L19 34 L4 72 L-4 72 L-19 34 Z M0 25 L-8 36 L0 54 L8 36 Z" fill="url(#check-g)" fill-rule="evenodd"/>
+                </g></g></g>
+              </g>
+              <g class="trunk">
+                <path d="M-12 66 V284 A33 33 0 0 1 -78 284 V276" fill="none" stroke="url(#check-g)" stroke-width="17"/>
+                <path d="M9 150 H23 V284 C23 322 -6 342 -58 344 C-20 334 9 318 9 284 Z" fill="url(#check-g)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="check-body">
+          <form class="check-form" data-check-js hidden autocomplete="off">
+            <p class="check-field">
+              <label for="check-business">Business name (optional)</label>
+              <input type="text" id="check-business" maxlength="80">
+            </p>
+            <label class="check-nosite"><input type="checkbox" id="check-nosite"> <span>I don't have a website yet</span></label>
+            <div class="check-questions">
+              <fieldset>
+                <legend>Does it work properly on a phone?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="check-phone" value="yes"><span>Yes</span></label>
+                  <label><input type="radio" name="check-phone" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Does it load in a few seconds?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="check-speed" value="yes"><span>Yes</span></label>
+                  <label><input type="radio" name="check-speed" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Do the contact buttons actually work?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="check-contact" value="yes"><span>Yes</span></label>
+                  <label><input type="radio" name="check-contact" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Is everything on it up to date?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="check-current" value="yes"><span>Yes</span></label>
+                  <label><input type="radio" name="check-current" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Does it come up when you search for it on Google?</legend>
+                <div class="seg">
+                  <label><input type="radio" name="check-google" value="yes"><span>Yes</span></label>
+                  <label><input type="radio" name="check-google" value="no"><span>No</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="check-result" aria-live="polite"></p>
+          </form>
+          <p class="check-send"><a class="btn btn-primary" href="https://wa.me/27814892374?text=CHECK%0A%0AHi%20Hamissi%2C%20please%20check%20my%20website.">Send my check on WhatsApp</a></p>
+          <p class="check-note">I'll send back a short list of what to fix. It's free, with no obligation.</p>
+        </div>
+      </div>
+      <div class="check-dock" aria-hidden="true" hidden>
+        <div class="wrap">
+          <p></p>
+        </div>
+      </div>
+    </section>
     <section id="prices" class="band-white"></section>
     <section id="roomza" class="band-emerald"></section>
     <section id="demos" class="band-paper"></section>

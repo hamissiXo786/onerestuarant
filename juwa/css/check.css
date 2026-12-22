@@ -1,0 +1,245 @@
+/* Website check: five yes-or-no questions, and the logo tree that grows with each yes. */
+
+#check {
+  /* The hero demo hangs into the top of this band. */
+  padding-top: calc(var(--band-space) + var(--hero-overlap));
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'side' 'body';
+  gap: 28px;
+}
+.check-head { grid-area: head; }
+.check-side { grid-area: side; }
+.check-body { grid-area: body; min-width: 0; }
+
+.check-head h2 { max-width: 11em; margin: 0; }
+.check-intro {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+
+/* ---- Tree ----
+   Each group has a thin bare drawing and the filled logo shapes, which grow from the branch. */
+
+.check-tree svg {
+  display: block;
+  height: 240px;
+  width: auto;
+  margin-inline: auto;
+}
+.bare {
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 1.5px;
+  stroke-linejoin: miter;
+  opacity: 0.75;
+}
+.side-right .bare { stroke: var(--copper); opacity: 1; }
+.grow { opacity: 0; transform: scale(0.3); }
+.is-grown .grow { opacity: 1; transform: none; }
+.is-grown .bare { opacity: 0; }
+
+.is-live .grow {
+  transition: transform 500ms cubic-bezier(0.3, 1.45, 0.5, 1), opacity 240ms ease-out;
+}
+.is-live .bare { transition: opacity 250ms ease-in; }
+.is-live .is-grown .bare { transition-delay: 200ms; }
+
+/* ---- Form ---- */
+
+.check-field { margin: 0 0 8px; }
+.check-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.check-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-bottom: 2px solid var(--muted);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+
+.check-nosite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.check-nosite input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--emerald);
+}
+
+/* A plain ruled list. */
+.check-questions { border-top: 2px solid var(--ink); }
+.check-questions fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+/* Floated, so the legend takes part in the row like anything else. */
+.check-questions legend {
+  float: left;
+  flex: 1 1 14rem;
+  padding: 0;
+  font-family: var(--font-head);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Yes and No: one angled shape, split on a slant. */
+.seg { display: flex; }
+.seg label { position: relative; min-width: min(5.5rem, 30vw); cursor: pointer; }
+.seg label + label { margin-left: -7px; }
+.seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.seg span {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.seg span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--ink) 9%, var(--white));
+}
+.seg label:first-child span::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.seg label:last-child span::before {
+  clip-path: polygon(10px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.seg input:hover + span::before { background: color-mix(in srgb, var(--leaf) 22%, var(--white)); }
+.seg input:checked + span { color: var(--white); }
+.seg input:checked + span::before { background: var(--emerald); }
+.seg label:last-child input:checked + span::before { background: var(--muted); }
+.seg input:focus-visible + span {
+  z-index: 1;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--deep);
+}
+
+.check-result {
+  min-height: 3.2em;
+  margin: 24px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.1875rem, 2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.check-send { margin: 16px 0 12px; }
+.check-note {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---- Small tree (phones) ---- */
+
+.check-dock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+}
+.check-dock .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 88px;
+}
+.check-dock svg { flex: none; height: 74px; width: auto; }
+.check-dock .bare { stroke-width: 1px; }
+/* A repeat of the result below the questions, so it stays small when text is enlarged. */
+.check-dock p {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: min(0.875rem, 15px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+@media (max-width: 379px) {
+  .seg { width: 100%; }
+  .seg label { flex: 1; }
+  .check-send .btn { width: 100%; padding-inline: 1rem; }
+}
+
+/* Short screens, such as a phone on its side. */
+@media (max-height: 480px) {
+  .check-dock .wrap { height: 64px; }
+  .check-dock svg { height: 54px; }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .check-body, .check-head { width: 100%; max-width: 36rem; margin-inline: auto; }
+}
+
+/* Desktop: the tree holds its place on the left while the questions scroll past. */
+@media (min-width: 900px) {
+  .check-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: 'side head' 'side body';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 6vw, 88px);
+  }
+  .check-tree {
+    --tree-height: min(34vw, 500px, 100vh - 64px);
+    position: sticky;
+    top: max(32px, 50vh - var(--tree-height) / 2);
+  }
+  .check-tree svg {
+    height: auto;
+    width: 100%;
+    max-height: var(--tree-height);
+  }
+  .check-dock { display: none; }
+}
