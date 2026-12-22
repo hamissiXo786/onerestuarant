@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/check.css">
   <link rel="stylesheet" href="css/content.css">
+  <link rel="stylesheet" href="css/work.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,6 +39,7 @@
   <script src="js/hero.js" defer></script>
   <script src="js/check.js" defer></script>
   <script src="js/contact.js" defer></script>
+  <script src="js/compare.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -266,8 +268,285 @@
         </ul>
       </div>
     </section>
-    <section id="roomza" class="band-emerald"></section>
-    <section id="demos" class="band-paper"></section>
+    <section id="roomza" class="band-emerald" aria-labelledby="roomza-title">
+      <div class="wrap roomza-grid">
+        <div class="roomza-copy">
+          <h2 id="roomza-title">Roomza, my own rentals app</h2>
+          <p>I built Roomza for landlords and the people renting from them. Rooms and flats are listed in one place, and every enquiry stays with its listing instead of getting lost in a chat.</p>
+          <ul>
+            <li class="leaf-marker">Tenants find places near them</li>
+            <li class="leaf-marker">Lease requests arrive with a move-in date and length</li>
+            <li class="leaf-marker">Viewings are arranged in the app</li>
+            <li class="leaf-marker">Landlord and tenant chat in one thread</li>
+          </ul>
+          <p class="roomza-action"><a class="btn btn-line" href="#contact" data-need="A Roomza demo">Ask for a demo</a></p>
+        </div>
+
+        <figure class="roomza-figure">
+          <div class="phones" aria-hidden="true">
+            <div class="phone phone-listings">
+              <div class="phone-screen">
+                <div class="rz-status"><span>09:41</span><i></i></div>
+                <div class="rz-hero">
+                  <p class="rz-brand">ROOM<span>ZA</span></p>
+                  <p class="rz-hello">Good morning</p>
+                  <p class="rz-headline">Find your next home</p>
+                  <p class="rz-search">City, address, or zip</p>
+                </div>
+                <p class="rz-chips"><span class="is-on">Near me</span><span>Price</span><span>Beds</span></p>
+                <div class="rz-card">
+                  <div class="rz-photo">
+                  <svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice">
+                    <rect width="200" height="92" fill="#BFE0E6"/>
+                    <circle cx="170" cy="20" r="10" fill="#FFF3C4"/>
+                    <path d="M0 70 Q50 56 100 68 T200 64 V92 H0Z" fill="#7FAF86"/>
+                    <path d="M38 44 H142 V80 H38Z" fill="#F1DFC4"/>
+                    <path d="M28 46 L90 16 L152 46Z" fill="#B4553C"/>
+                    <path d="M54 54 h20 v14 h-20z M106 54 h20 v14 h-20z" fill="#DDF1F4"/>
+                    <path d="M82 56 h16 v24 h-16z" fill="#3D4F48"/>
+                    <path d="M0 80 H200 V92 H0Z" fill="#5F9069"/>
+                    <circle cx="168" cy="60" r="14" fill="#3E7D55"/><rect x="166" y="70" width="4" height="12" fill="#5B4636"/>
+                  </svg>
+                  <span class="rz-price">R4,500/mo</span>
+                  <span class="rz-heart"></span>
+                  </div>
+                  <p class="rz-title">Sample listing</p>
+                  <p class="rz-place">Glenwood, Durban</p>
+                  <p class="rz-pills"><span>1 bd</span><span>1 ba</span></p>
+                </div>
+                <div class="rz-card">
+                  <div class="rz-photo">
+                  <svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice">
+                    <rect width="200" height="92" fill="#F6DCC2"/>
+                    <circle cx="170" cy="20" r="10" fill="#FFF3C4"/>
+                    <path d="M0 70 Q50 56 100 68 T200 64 V92 H0Z" fill="#7FAF86"/>
+                    <path d="M38 44 H142 V80 H38Z" fill="#DCE7F0"/>
+                    <path d="M28 46 L90 16 L152 46Z" fill="#3F5C6B"/>
+                    <path d="M54 54 h20 v14 h-20z M106 54 h20 v14 h-20z" fill="#DDF1F4"/>
+                    <path d="M82 56 h16 v24 h-16z" fill="#3D4F48"/>
+                    <path d="M0 80 H200 V92 H0Z" fill="#5F9069"/>
+                    <circle cx="168" cy="60" r="14" fill="#3E7D55"/><rect x="166" y="70" width="4" height="12" fill="#5B4636"/>
+                  </svg>
+                  <span class="rz-price">R3,200/mo</span>
+                  <span class="rz-heart"></span>
+                  </div>
+                  <p class="rz-title">Sample listing</p>
+                  <p class="rz-place">Umbilo, Durban</p>
+                  <p class="rz-pills"><span>Room</span><span>1 ba</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="phone phone-request">
+              <div class="phone-screen">
+                <div class="rz-status"><span>09:41</span><i></i></div>
+                <p class="rz-bar"><i></i>Request to lease</p>
+                <div class="rz-summary">
+                  <div class="rz-thumb">
+                  <svg viewBox="0 0 200 92" preserveAspectRatio="xMidYMid slice">
+                    <rect width="200" height="92" fill="#BFE0E6"/>
+                    <circle cx="170" cy="20" r="10" fill="#FFF3C4"/>
+                    <path d="M0 70 Q50 56 100 68 T200 64 V92 H0Z" fill="#7FAF86"/>
+                    <path d="M38 44 H142 V80 H38Z" fill="#F1DFC4"/>
+                    <path d="M28 46 L90 16 L152 46Z" fill="#B4553C"/>
+                    <path d="M54 54 h20 v14 h-20z M106 54 h20 v14 h-20z" fill="#DDF1F4"/>
+                    <path d="M82 56 h16 v24 h-16z" fill="#3D4F48"/>
+                    <path d="M0 80 H200 V92 H0Z" fill="#5F9069"/>
+                    <circle cx="168" cy="60" r="14" fill="#3E7D55"/><rect x="166" y="70" width="4" height="12" fill="#5B4636"/>
+                  </svg>
+                  </div>
+                  <p class="rz-title">Sample listing</p>
+                  <p class="rz-rent">R4,500/mo</p>
+                </div>
+                <p class="rz-label">Move-in date</p>
+                <div class="rz-calendar">
+                  <p>February 2027</p>
+                  <div class="rz-days"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b><i class="is-picked">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i></div>
+                </div>
+                <p class="rz-label">Lease length</p>
+                <p class="rz-lengths"><span>3 months</span><span class="is-on">6 months</span><span>12 months</span></p>
+                <p class="rz-label">Note to landlord (optional)</p>
+                <p class="rz-note">Can I view it on Saturday?</p>
+                <p class="rz-send">Send request</p>
+              </div>
+            </div>
+          </div>
+          <figcaption>Illustration of the app.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="demos" class="band-paper" aria-labelledby="demos-title">
+      <div class="wrap">
+        <div class="demos-head">
+          <h2 id="demos-title">Same business, better website</h2>
+          <p>Two made-up Durban businesses, before and after. <span class="demos-drag">Drag the handle.</span></p>
+        </div>
+
+        <div class="compare compare-kl">
+          <div class="compare-head">
+            <h3>Kestrel Lane Driving School</h3>
+            <p class="compare-made-up">Made-up business</p>
+            <p class="compare-line">Now learners book a lesson without phoning first.</p>
+          </div>
+          <p class="compare-words visually-hidden">Before: a dated page with a glossy blue banner, clip art of a car, a list of links, the words Welcome to our website and Call us for prices, a phone number for office hours and a 2021 date. There is no way to book. After: the headline Learn to drive in Durban beside a drawing of a learner car on a coast road, with a form for manual or automatic, licence code and preferred time, and a Book on WhatsApp button.</p>
+          <div class="compare-browser">
+            <p class="compare-bar" aria-hidden="true"><i></i><i></i><i></i><span>kestrellane.example</span></p>
+            <div class="compare-views">
+              <div class="page page-before kl-old" aria-hidden="true" inert>
+                <div class="klo-site">
+                  <div class="klo-banner">
+                    <p>Kestrel Lane <br>Driving School</p>
+                    <svg viewBox="0 0 120 60"><path d="M6 44 V30 L26 27 L40 10 H80 L94 27 L114 31 V44Z" fill="#E01B1B" stroke="#000" stroke-width="2"/><path d="M43 15 H58 V27 H33Z M64 15 H77 L86 27 H64Z" fill="#BDF3FF" stroke="#000" stroke-width="2"/><circle cx="31" cy="45" r="10" fill="#222"/><circle cx="91" cy="45" r="10" fill="#222"/><circle cx="31" cy="45" r="4" fill="#ccc"/><circle cx="91" cy="45" r="4" fill="#ccc"/></svg>
+                  </div>
+                  <p class="klo-nav"><span>Home</span><span>About Us</span><span>Services</span><span>Gallery</span><span>Contact Us</span></p>
+                  <div class="klo-body">
+                    <div class="klo-main">
+                      <p class="klo-welcome">Welcome to our website</p>
+                      <p>We are a driving school based in Durban. Please browse our website for more information about our services.</p>
+                      <p class="klo-call">Call us for prices</p>
+                      <p class="klo-tel">Tel: 000 000 0000<br>(office hours only)</p>
+                      <p>For bookings please phone our office. Kindly note that we may be out on lessons.</p>
+                    </div>
+                    <div class="klo-side">
+                      <p class="klo-side-head">Quick Links</p>
+                      <p class="klo-links"><span>Our Cars</span><span>Code 08</span><span>Code 10</span><span>Road Rules</span><span>Find Us</span></p>
+                      <p class="klo-stripes">Page under construction</p>
+                    </div>
+                  </div>
+                  <p class="klo-foot">© 2021 Kestrel Lane Driving School<br>Best viewed in 1024 x 768</p>
+                </div>
+                <p class="page-tag">Before</p>
+              </div>
+              <div class="page page-after kl-new" aria-hidden="true" inert>
+                <div class="kl-top">
+                  <p class="kl-logo"><svg viewBox="0 0 40 24"><path d="M1 14 C10 13 14 9 18 4 C19 9 21 11 24 11 C28 6 33 3 39 2 C34 7 32 13 28 17 C24 21 18 22 13 20 L4 23 L9 17Z" fill="#C23A16"/></svg>Kestrel Lane</p>
+                  <p class="kl-nav"><span>Lessons</span><span>Areas we cover</span><span>000 000 0000</span></p>
+                </div>
+                <div class="kl-hero">
+                  <div class="kl-art">
+                    <svg class="kl-scene" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice">
+                      <rect width="400" height="420" fill="#CFE6F2"/>
+                      <circle cx="88" cy="196" r="34" fill="#FFC93C"/>
+                      <path d="M0 236 H400 V270 H0Z" fill="#4E93B5"/>
+                      <path d="M24 249 h42 M300 244 h56 M190 258 h30" stroke="#CFE6F2" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M0 270 C70 232 150 246 215 268 S330 252 400 236 V420 H0Z" fill="#7FA66A"/>
+                      <path d="M0 302 C90 272 190 290 270 300 S360 288 400 292 V420 H0Z" fill="#5C8752"/>
+                      <g stroke="#6B4A34" stroke-width="7" fill="none" stroke-linecap="round"><path d="M352 300 C350 268 354 244 362 222"/></g>
+                      <g fill="#2F6B47"><path d="M362 222 C340 200 318 204 306 220 C328 214 346 216 362 222Z"/><path d="M362 222 C352 194 362 180 380 176 C368 192 366 206 362 222Z"/><path d="M362 222 C380 204 400 206 412 224 C392 216 378 216 362 222Z"/><path d="M362 222 C340 222 330 236 328 254 C340 236 350 228 362 222Z"/></g>
+                      <path d="M0 338 H400 V420 H0Z" fill="#3D4556"/>
+                      <path d="M0 338 H400" stroke="#FBF7EF" stroke-width="5"/>
+                      <path d="M10 394 H400" stroke="#FFC93C" stroke-width="6" stroke-dasharray="38 30"/>
+                      <ellipse cx="182" cy="377" rx="132" ry="7" fill="#232A39"/>
+                      <g>
+                        <path d="M62 362 C56 362 54 356 55 346 L58 326 C60 318 66 314 76 312 L102 308 L130 276 C136 270 142 268 152 268 H218 C228 268 236 272 242 278 L272 310 L300 316 C312 319 316 326 316 338 V354 C316 360 312 362 306 362Z" fill="#D9431E"/>
+                        <path d="M118 308 L141 281 C144 278 148 277 153 277 H179 V308Z M189 277 H216 C224 277 229 279 234 284 L257 308 H189Z" fill="#DDF0F7"/>
+                        <path d="M189 312 V356 M62 334 H312" stroke="#A62F12" stroke-width="2.5" fill="none"/>
+                        <rect x="196" y="320" width="18" height="5" rx="2.5" fill="#FBF7EF"/>
+                        <path d="M303 321 h11 v12 h-8z" fill="#FFE7A3"/>
+                        <rect x="55" y="326" width="8" height="14" fill="#8E1F10"/>
+                        <g transform="translate(160 232)"><path d="M0 36 L6 2 H42 L48 36Z" fill="#FFC93C" stroke="#16233F" stroke-width="3"/><path d="M18 9 V29 H32" stroke="#16233F" stroke-width="6" fill="none"/></g>
+                        <circle cx="111" cy="362" r="25" fill="#171C28"/><circle cx="111" cy="362" r="11" fill="#C9D2DC"/>
+                        <circle cx="261" cy="362" r="25" fill="#171C28"/><circle cx="261" cy="362" r="11" fill="#C9D2DC"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="kl-book">
+                    <p class="page-headline">Learn to drive in Durban</p>
+                    <div class="kl-form">
+                      <p class="kl-seg"><span class="is-on">Manual</span><span>Automatic</span></p>
+                      <p class="kl-field"><b>Licence code</b><span>Code 08</span></p>
+                      <p class="kl-field"><b>Preferred time</b><span>Weekdays after 17:00</span></p>
+                      <p class="kl-go">Book on WhatsApp</p>
+                    </div>
+                  </div>
+                </div>
+                <p class="page-tag">After</p>
+              </div>
+              <input type="range" class="compare-range" min="0" max="100" value="50" autocomplete="off" aria-label="Before and after: Kestrel Lane Driving School" hidden>
+              <span class="compare-divide" aria-hidden="true" hidden><span class="compare-knob"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare compare-bb">
+          <div class="compare-head">
+            <h3>Butter &amp; Bloom Bakery</h3>
+            <p class="compare-made-up">Made-up business</p>
+            <p class="compare-line">Now every order arrives complete.</p>
+          </div>
+          <p class="compare-words visually-hidden">Before: a cramped pink page with flashing style headings, clip art cupcakes, a visitor counter and the words WhatsApp us to order. There is no menu and no order form. After: a drawing of a two layer cake with candles, the headline Order a cake, and a form for date, size, flavour and message on cake, with a Send order button.</p>
+          <div class="compare-browser">
+            <p class="compare-bar" aria-hidden="true"><i></i><i></i><i></i><span>butterandbloom.example</span></p>
+            <div class="compare-views">
+              <div class="page page-before bb-old" aria-hidden="true" inert>
+                <div class="bbo-site">
+                  <p class="bbo-marquee">*** Welcome *** Welcome *** Welcome ***</p>
+                  <p class="bbo-name">Butter &amp; Bloom <br>Bakery</p>
+                  <div class="bbo-cols">
+                    <div>
+                      <p class="bbo-order">WhatsApp us to order</p>
+                      <p class="bbo-tel">000 000 0000</p>
+                      <p class="bbo-new">NEW!! Red velvet now available</p>
+                    </div>
+                    <div class="bbo-art">
+                      <svg viewBox="0 0 112 62"><g transform="translate(0 0)"><path d="M8 34 L48 34 L41 58 H15Z" fill="#C97B2B" stroke="#000" stroke-width="1.5"/><path d="M6 34 C2 22 16 20 18 18 C16 8 40 8 38 18 C52 18 56 30 50 34Z" fill="#FF5FB0" stroke="#000" stroke-width="1.5"/><circle cx="28" cy="9" r="5" fill="#E00000"/></g><g transform="translate(56 0)"><path d="M8 34 L48 34 L41 58 H15Z" fill="#C97B2B" stroke="#000" stroke-width="1.5"/><path d="M6 34 C2 22 16 20 18 18 C16 8 40 8 38 18 C52 18 56 30 50 34Z" fill="#FF5FB0" stroke="#000" stroke-width="1.5"/><circle cx="28" cy="9" r="5" fill="#E00000"/></g></svg>
+                      <p>All home made with love!!</p>
+                    </div>
+                  </div>
+                  <p class="bbo-list">We do cakes, cupcakes, tarts, scones, rusks, biscuits, koeksisters, platters, party packs &amp; MUCH MORE!! Birthdays, weddings, baby showers, office functions. No menu on the site yet, please message for prices and tell us what you want, what date, how many people and what flavour. We will get back to you.</p>
+                  <p class="bbo-notice">PLEASE NOTE!!! Orders need 3 days notice. No orders on Sundays. Like us on Facebook!!</p>
+                  <p class="bbo-photos">&gt;&gt; CLICK HERE to see our photos &lt;&lt;</p>
+                  <p class="bbo-links"><span>Home</span> | <span>Photos</span> | <span>Contact</span> | <span>Guestbook</span></p>
+                  <p class="bbo-foot">You are visitor number 004217</p>
+                </div>
+                <p class="page-tag">Before</p>
+              </div>
+              <div class="page page-after bb-new" aria-hidden="true" inert>
+                <div class="bb-top">
+                  <p class="bb-logo">Butter &amp; Bloom</p>
+                  <p class="bb-nav"><span>Cakes</span><span>Treats</span><span>Visit us</span></p>
+                </div>
+                <div class="bb-hero">
+                  <div class="bb-art">
+                    <svg class="bb-cake" viewBox="0 0 300 330" preserveAspectRatio="xMidYMax meet">
+                      <path d="M20 330 V150 C20 78 78 20 150 20 S280 78 280 150 V330Z" fill="#F6D5D1"/>
+                      <g fill="#A9B98A"><path d="M52 118 C30 108 30 82 36 70 C54 80 62 96 52 118Z"/><path d="M62 98 C58 74 74 60 88 56 C90 76 80 92 62 98Z"/><path d="M252 128 C274 118 276 94 270 80 C252 90 244 106 252 128Z"/></g>
+                      <ellipse cx="150" cy="292" rx="108" ry="11" fill="#FFF6EE"/>
+                      <path d="M138 292 h24 l8 22 h-40z" fill="#FFF6EE"/>
+                      <ellipse cx="150" cy="316" rx="44" ry="7" fill="#FFF6EE"/>
+                      <path d="M62 214 H238 V282 C238 288 232 290 226 290 H74 C68 290 62 288 62 282Z" fill="#E9A9A6"/>
+                      <path d="M62 252 H238 V262 H62Z" fill="#FFF6EE"/>
+                      <path d="M62 214 H238 V226 C232 226 232 244 224 244 S216 228 206 228 S199 238 192 238 S186 226 176 226 S168 250 159 250 S150 228 140 228 S134 240 126 240 S120 226 108 226 S100 246 92 246 S86 228 76 228 S70 236 62 236Z" fill="#8E2C48"/>
+                      <path d="M94 148 H206 V214 H94Z" fill="#FBE3C8"/>
+                      <path d="M94 180 H206 V189 H94Z" fill="#D9786F"/>
+                      <path d="M92 142 C92 138 96 136 100 136 H200 C204 136 208 138 208 142 V156 C202 156 202 170 195 170 S188 156 178 156 S171 164 164 164 S158 154 148 154 S140 174 132 174 S124 156 114 156 S108 166 101 166 S96 158 92 158Z" fill="#8E2C48"/>
+                      <g fill="#C7364F"><path d="M108 136 c-10-2 -11-18 0-18 s10 16 0 18z"/><path d="M192 136 c-10-2 -11-18 0-18 s10 16 0 18z"/></g>
+                      <g stroke="#3B2420" stroke-width="2" fill="none"><path d="M132 136 V100 M150 136 V92 M168 136 V100"/></g>
+                      <g fill="#F2A93B"><path d="M132 98 c-8-7 0-14 0-19 c5 7 8 13 0 19z"/><path d="M150 90 c-8-7 0-14 0-19 c5 7 8 13 0 19z"/><path d="M168 98 c-8-7 0-14 0-19 c5 7 8 13 0 19z"/></g>
+                      <g transform="translate(232 196)" fill="#FFF6EE"><circle r="7" cy="-9"/><circle r="7" cx="9" cy="-3"/><circle r="7" cx="5" cy="8"/><circle r="7" cx="-5" cy="8"/><circle r="7" cx="-9" cy="-3"/><circle r="5" fill="#F2A93B"/></g>
+                    </svg>
+                  </div>
+                  <div class="bb-head">
+                    <p class="page-headline">Order a cake</p>
+                    <p class="bb-sub">Baked to order in Durban</p>
+                  </div>
+                  <div class="bb-form">
+                    <p class="bb-field"><b>Date</b><span>Sat 16 January</span></p>
+                    <p class="bb-label">Size</p>
+                    <p class="bb-chips"><span>10 people</span><span class="is-on">25 people</span><span>40 people</span></p>
+                    <p class="bb-field"><b>Flavour</b><span>Vanilla and lemon</span></p>
+                    <p class="bb-field"><b>Message on cake</b><span>Happy 30th Mum</span></p>
+                    <p class="bb-go">Send order</p>
+                  </div>
+                </div>
+                <p class="page-tag">After</p>
+              </div>
+              <input type="range" class="compare-range" min="0" max="100" value="50" autocomplete="off" aria-label="Before and after: Butter &amp; Bloom Bakery" hidden>
+              <span class="compare-divide" aria-hidden="true" hidden><span class="compare-knob"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="process" class="band-white" aria-labelledby="process-title">
       <div class="wrap">
         <h2 id="process-title">From first message to live site</h2>

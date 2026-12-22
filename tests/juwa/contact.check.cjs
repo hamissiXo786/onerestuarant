@@ -94,8 +94,6 @@ async function main() {
 
   await check('a data-need link preselects the need and moves focus to the form', async () => {
     const page = await open({ reducedMotion: 'reduce' });
-    await page.evaluate(() => document.querySelector('#roomza')
-      .insertAdjacentHTML('beforeend', '<a href="#contact" data-need="A Roomza demo"><span>Get a demo</span></a>'));
     await page.locator('#roomza a[data-need]').focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(100);
