@@ -107,6 +107,18 @@ async function main() {
     await page.context().close();
   });
 
+  await check('Skip ends the chat at once, then offers Play again', async () => {
+    const page = await open();
+    const button = page.locator('.hero-replay');
+    await page.waitForTimeout(1500);
+    assert.equal(await button.innerText(), 'Skip');
+    await button.click();
+    assert.equal(await page.locator('.stage-chat .bubble').count(), 0);
+    assert.equal(await button.innerText(), 'Play again');
+    await button.click();
+    assert.equal(await button.innerText(), 'Skip');
+  });
+
   await check('waits for the stage to be on screen', async () => {
     const page = await open({ viewport: { width: 390, height: 360 } });
     await page.waitForTimeout(8000);

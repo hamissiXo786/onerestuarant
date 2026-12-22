@@ -99,6 +99,30 @@ async function main() {
     assert.equal(await href(page), waLink(checkMessage({ answers: { phone: 'yes', speed: 'no' } })));
   });
 
+  await check('a slow mouse click near the top of a narrow window still selects', async () => {
+    const page = await open({ viewport: { width: 800, height: 900 } });
+    const yes = page.locator('#check label:has(input[name="check-contact"][value="yes"])');
+    await yes.evaluate((el) => window.scrollBy({ top: el.closest('fieldset').getBoundingClientRect().top - 38, behavior: 'instant' }));
+    await page.waitForTimeout(100);
+    const box = await yes.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 6);
+    await page.mouse.down();
+    await page.waitForTimeout(120);
+    await page.mouse.up();
+    assert.equal(await page.locator('input[name="check-contact"][value="yes"]').isChecked(), true);
+  });
+
+  await check('answers survive going away and back', async () => {
+    const page = await open();
+    await page.locator('#check-business').fill('Sipho & Sons');
+    await answer(page, 'phone', 'yes');
+    await page.goto(server.url + '404.html');
+    await page.goBack();
+    await page.waitForTimeout(300);
+    assert.equal(await href(page), waLink(checkMessage({ business: 'Sipho & Sons', answers: { phone: 'yes' } })));
+    assert.equal((await grown(page)).phone, true);
+  });
+
   await check('radios work by keyboard and show focus', async () => {
     const page = await open();
     await page.getByLabel("I don't have a website yet").focus();

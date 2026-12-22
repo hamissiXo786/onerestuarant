@@ -55,8 +55,13 @@
     dock.hidden = !(box.height && box.top < 0 && box.bottom > 120);
   }
 
-  /* Never leave a focused control underneath it. */
+  /* Never leave a control reached by keyboard underneath it. A press must not scroll, or
+     the row moves away before the button is let go and the click is lost. */
+  var pressing = false;
+  document.addEventListener('pointerdown', function () { pressing = true; }, true);
+  document.addEventListener('keydown', function () { pressing = false; }, true);
   questions.addEventListener('focusin', function (event) {
+    if (pressing) return;
     var target = event.target.closest('fieldset') || event.target;
     window.requestAnimationFrame(function () {
       place();

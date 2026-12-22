@@ -1,6 +1,6 @@
 ErrorDocument 404 /404.html
 
-# Turn this on once SSL is active on the domain: remove the "# " from the lines below.
+# Turn this on once SSL is active on the domain: remove the "# " from the five lines below, ending at </IfModule>.
 # <IfModule mod_rewrite.c>
 #   RewriteEngine On
 #   RewriteCond %{HTTPS} off

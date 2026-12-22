@@ -50,6 +50,11 @@
   var run = null;
   var watcher = null;
 
+  /* One button: it ends the chat while it plays, and plays it again after. */
+  function setPlaying(on) {
+    replay.textContent = on ? 'Skip' : 'Play again';
+  }
+
   function setCount(n) {
     count.textContent = n + (n === 1 ? ' message' : ' messages');
   }
@@ -76,6 +81,7 @@
     chat.textContent = '';
     stage.classList.remove('is-chatting', 'is-landing');
     setCount(1);
+    setPlaying(false);
   }
 
   function bubble(message, i) {
@@ -109,6 +115,7 @@
     chat.textContent = '';
     stage.classList.remove('is-landing');
     stage.classList.add('is-chatting');
+    setPlaying(true);
     var bubbles = CHATS[business].map(bubble);
     bubbles.forEach(function (el) { chat.appendChild(el); });
     /* The first one is there from the start, so a waiting stage is never empty. */
@@ -168,7 +175,10 @@
     var button = event.target.closest('button');
     if (button) choose(button.dataset.biz);
   });
-  replay.addEventListener('click', start);
+  replay.addEventListener('click', function () {
+    if (stage.classList.contains('is-chatting') || stage.classList.contains('is-landing')) finish();
+    else start();
+  });
 
   /* Replaying means nothing when motion is off. */
   function followMotionSetting() {
