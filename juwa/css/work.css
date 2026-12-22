@@ -700,16 +700,17 @@
 }
 .page .bb-logo { color: var(--bb-berry); font-size: 1.35em; font-style: italic; font-weight: 700; }
 .page .bb-nav { display: none; gap: 1.8em; font-size: 0.85em; }
+/* Form on the left, headline and cake on the right: at halfway the cake is still on show. */
 .bb-hero {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-areas: 'art head' 'form form';
-  align-content: start;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'form head' 'form art';
 }
-.bb-art { grid-area: art; align-self: end; padding: 0.6em 0 0 0.3em; }
-.bb-art svg { width: 100%; height: auto; }
-.bb-head { grid-area: head; align-self: center; padding: 0 0.8em 0 0.2em; text-align: right; }
+.bb-art { grid-area: art; align-self: center; padding: 0.8em 0.6em 0; }
+.bb-art svg { width: 100%; max-width: 21em; height: auto; margin-inline: auto; }
+.bb-head { grid-area: head; padding: 1.2em 0.8em 0; text-align: right; }
 .page .bb-new .page-headline, .page.bb-new .page-headline {
   color: var(--bb-berry);
   font-size: 2.6em;
@@ -718,12 +719,12 @@
   letter-spacing: -0.02em;
 }
 .page .bb-sub { margin-top: 0.7em; color: var(--bb-taupe); font-size: 0.8em; font-style: italic; }
-.bb-form { grid-area: form; display: grid; gap: 0.6em; padding: 1em 1em 0; border-top: 0.3em solid var(--bb-blush); }
+.bb-form { grid-area: form; display: grid; align-content: center; gap: 0.7em; padding: 1em 0.4em 0 0.8em; }
 .bb-field { display: grid; padding: 0.45em 0.9em; border: 1px solid var(--bb-line); border-radius: 0.5em; background: var(--bb-white); }
 .bb-field b { color: var(--bb-taupe); font-size: 0.75em; font-weight: 400; font-style: italic; }
 .page .bb-label { margin-bottom: -0.3em; color: var(--bb-taupe); font-size: 0.75em; font-style: italic; }
-.page .bb-chips { display: flex; gap: 0.35em; text-align: center; }
-.bb-chips span { flex: 1; padding: 0.45em 0.2em; border: 1px solid var(--bb-line); border-radius: 2em; background: var(--bb-white); font-size: 0.9em; }
+.page .bb-chips { display: grid; gap: 0.35em; text-align: center; }
+.bb-chips span { padding: 0.45em 0.2em; border: 1px solid var(--bb-line); border-radius: 2em; background: var(--bb-white); font-size: 0.9em; }
 .bb-chips .is-on { border-color: var(--bb-berry); background: var(--bb-berry); color: var(--bb-cream); }
 .page .bb-go {
   margin-top: 0.3em;
@@ -798,13 +799,10 @@
   .bb-top { justify-content: space-between; padding: 1.1em 2.4em; }
   .page .bb-logo { font-size: 1.8em; }
   .page .bb-nav { display: flex; }
-  .bb-hero {
-    grid-template-areas: 'art head' 'art form';
-    grid-template-rows: auto 1fr;
-  }
-  .bb-art { padding: 1.5em 2.5em 0; }
-  .bb-head { align-self: end; padding: 1.6em 2em 0 2.4em; text-align: left; }
+  .bb-art { padding: 1em 2em 0; }
+  .bb-head { padding: 1.6em 2em 0; text-align: center; }
   .page .bb-new .page-headline, .page.bb-new .page-headline { font-size: 4.4em; }
   .page .bb-sub { margin-top: 0.4em; font-size: 1em; }
-  .bb-form { gap: 0.6em; align-content: start; padding: 1.3em 2em 0 2.4em; border-top: 0; }
+  .page .bb-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bb-form { gap: 0.6em; padding: 1em 1.6em 0 2.4em; }
 }
