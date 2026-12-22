@@ -1,0 +1,372 @@
+/* Hero: the headline, and the demo where a messy order chat becomes one tidy message. */
+
+/* How far the demo hangs into the next band. That band needs at least this much top padding
+   on top of its own content. */
+:root { --hero-overlap: 0px; }
+
+/* Positioned and raised, so the next band's background does not paint over the overhang. */
+#top {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(12px, 3vw, 36px) clamp(44px, 6vw, 80px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+/* ---- Words ---- */
+
+#top h1 {
+  margin-bottom: 1.25rem;
+  /* The vw cap on the floor only bites with enlarged text on a narrow screen. */
+  font-size: clamp(min(2.5rem, 14vw), 6.4vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.038em;
+}
+/* Kept on one line where it fits. */
+#top h1 span {
+  display: inline-block;
+  color: var(--copper-light);
+}
+
+.hero-text {
+  max-width: 31rem;
+  margin-bottom: 1.5rem;
+  color: var(--soft);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.hero-prices {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+/* ---- Demo frame ---- */
+
+.hero-demo {
+  width: 100%;
+  max-width: 30rem;
+  min-width: 0;
+}
+
+/* The switch is a pair of tabs; the chosen one is part of the frame below it. */
+.hero-switch { display: flex; flex-wrap: wrap; gap: 4px; }
+.hero-switch button, .hero-replay {
+  position: relative;
+  isolation: isolate;
+  min-height: 46px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.hero-switch button {
+  padding: 0.4rem 1.25rem;
+  color: var(--soft);
+}
+.hero-switch button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  background: color-mix(in srgb, var(--emerald) 45%, transparent);
+}
+.hero-switch button:hover { color: var(--paper); }
+/* The focus ring must not slip under the next tab or the frame. */
+.hero-switch button:focus-visible { z-index: 1; }
+.hero-switch button[aria-pressed="true"] { color: var(--paper); }
+.hero-switch button[aria-pressed="true"]::before { background: var(--emerald); }
+.hero-switch button[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 5px;
+  height: 3px;
+  background: var(--copper);
+}
+
+/* The corner cuts are on ::before, so focus rings inside are never clipped. */
+.demo-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 0 clamp(14px, 2.4vw, 26px);
+}
+.demo-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--emerald);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+.demo-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 64px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.demo-head p, .demo-foot p { margin: 0; }
+.demo-name {
+  grid-area: 1 / 1;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.demo-count {
+  grid-area: 1 / 2;
+  color: var(--copper-light);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.demo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 62px;
+  padding-block: 6px 8px;
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.hero-replay {
+  margin-left: auto;
+  padding: 0 0.25rem;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.hero-replay:hover { text-decoration-thickness: 2px; }
+
+/* ---- Stage ----
+   One grid cell holds the chat and both tickets, so its height never changes. */
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(25rem, auto);
+}
+.stage > * { grid-area: 1 / 1; }
+.is-off { visibility: hidden; }
+
+/* The chat takes the cell's height without ever adding to it. */
+.stage-chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  justify-content: safe center;
+  height: 0;
+  min-height: 100%;
+  overflow: hidden;
+  padding: 12px 8px;
+}
+
+.bubble {
+  flex: none;
+  align-self: flex-start;
+  max-width: 82%;
+  margin: -4px 0 0;
+  padding: 0.6rem 0.95rem;
+  border-radius: 18px 18px 18px 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--deep) 38%, transparent);
+  translate: var(--x, 0) 0;
+  rotate: var(--tilt, 0deg);
+  opacity: 0;
+}
+.bubble.you {
+  align-self: flex-end;
+  border-radius: 18px 18px 4px 18px;
+  background: color-mix(in srgb, var(--leaf) 24%, var(--white));
+}
+.bubble.is-in {
+  opacity: 1;
+  animation: bubble-pop 260ms cubic-bezier(0.2, 1.5, 0.45, 1) backwards;
+}
+@keyframes bubble-pop {
+  from { opacity: 0; scale: 0.6; translate: var(--x, 0) 18px; rotate: 0deg; }
+}
+/* Folding: every bubble is drawn into the middle and pressed flat. */
+.bubble.is-folding {
+  opacity: 0;
+  translate: var(--fold-x) var(--fold-y);
+  rotate: 0deg;
+  scale: 0.7 0.08;
+  transition: all 460ms cubic-bezier(0.6, -0.15, 0.75, 0.4), opacity 160ms 320ms linear;
+}
+
+/* ---- Ticket ----
+   One tidy message: a title, a copper rule, then label and value rows. Used again by #contact. */
+
+.ticket {
+  position: relative;
+  isolation: isolate;
+  /* Its own, because it is white even when it sits on a dark band. */
+  --rule: color-mix(in srgb, var(--ink) 13%, transparent);
+  padding: clamp(20px, 2.6vw, 30px) clamp(18px, 2.6vw, 30px) clamp(12px, 1.6vw, 18px);
+  color: var(--ink);
+  filter: drop-shadow(0 18px 28px color-mix(in srgb, var(--deep) 55%, transparent));
+}
+.ticket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+.ticket-title {
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 3px solid var(--copper);
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.ticket-rows { margin: 0; }
+.ticket-rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-block: 0.7rem;
+}
+.ticket-rows > div + div { border-top: 1px solid var(--rule); }
+.ticket-rows dt {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.ticket-rows dd {
+  margin: 0 0 0 auto;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.stage .ticket {
+  align-self: center;
+  margin-block: 16px;
+}
+/* Held back while the chat plays. Only faded out, so screen readers can still read it. */
+.stage.is-chatting .ticket {
+  opacity: 0;
+  pointer-events: none;
+}
+.stage.is-landing .ticket:not(.is-off) {
+  animation: ticket-land 520ms cubic-bezier(0.25, 1.35, 0.5, 1) backwards;
+}
+.stage.is-landing .ticket-rows > div {
+  animation: row-in 300ms ease-out backwards;
+}
+.stage.is-landing .ticket-rows > div:nth-child(1) { animation-delay: 220ms; }
+.stage.is-landing .ticket-rows > div:nth-child(2) { animation-delay: 300ms; }
+.stage.is-landing .ticket-rows > div:nth-child(3) { animation-delay: 380ms; }
+.stage.is-landing .ticket-rows > div:nth-child(4) { animation-delay: 460ms; }
+.stage.is-landing .ticket-rows > div:nth-child(5) { animation-delay: 540ms; }
+@keyframes ticket-land {
+  from { opacity: 0; translate: 0 -34px; scale: 1.08; rotate: -2.5deg; }
+}
+@keyframes row-in {
+  from { opacity: 0; translate: -10px 0; }
+}
+
+/* Phones: tighter, so the whole ticket fits on the first screen of a common handset. */
+@media (max-width: 639px) {
+  #top { padding-top: 4px; }
+  .hero-grid { gap: 20px; }
+  #top h1 { margin-bottom: 0.9rem; }
+  .hero-text { margin-bottom: 1.1rem; }
+  .demo-head { min-height: 50px; padding-block: 8px; }
+  .stage { grid-template-rows: minmax(23.5rem, auto); }
+  .stage .ticket { margin-block: 12px; padding-top: 18px; }
+  .stage .ticket-rows > div { padding-block: 0.55rem; }
+}
+
+/* The narrowest phones: longer messages wrap, so the pile needs smaller bubbles and more height. */
+@media (max-width: 379px) {
+  .stage { grid-template-rows: minmax(26rem, auto); }
+  .stage-chat { padding-block: 8px; }
+  .bubble {
+    max-width: 92%;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-switch button { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 640px) and (max-width: 899px) {
+  .stage .ticket-rows > div { padding-block: 0.6rem; }
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(min(24.5rem, 42%), 5fr);
+    column-gap: clamp(32px, 4vw, 56px);
+    align-items: start;
+  }
+  .hero-copy { padding-top: clamp(28px, 5vw, 80px); }
+  .hero-demo { max-width: none; }
+  .stage { grid-template-rows: minmax(33rem, auto); }
+  .bubble {
+    padding: 0.7rem 1.1rem;
+    font-size: 1.1875rem;
+  }
+  .demo-frame { padding-inline: 20px; }
+  .stage .ticket { padding-inline: 20px; }
+}
+
+/* Room to make the ticket bigger still. */
+@media (min-width: 1180px) {
+  .demo-frame { padding-inline: 24px; }
+  .stage .ticket { padding: 34px 28px 20px; }
+  .stage .ticket-title { font-size: 1.875rem; }
+  .stage .ticket-rows > div { padding-block: 0.95rem; }
+  .stage .ticket-rows dd { font-size: 1.1875rem; }
+}
+
+/* Desktop: the demo runs past the bottom of the deep band. */
+@media (min-width: 960px) {
+  :root { --hero-overlap: 72px; }
+  #top { padding-bottom: 32px; }
+  .hero-demo { margin-bottom: calc(-32px - var(--hero-overlap)); }
+}

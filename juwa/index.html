@@ -19,6 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,6 +33,7 @@
   </script>
   <script src="js/messages.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/hero.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +55,59 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section id="top" class="band-deep"></section>
+    <section id="top" class="band-deep">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Stop taking orders in <span>40 messages.</span></h1>
+          <p class="hero-text">I build websites and apps for Durban businesses. Your customer fills in one form, and you get one tidy WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#check">Get a free website check</a>
+            <a class="hero-prices" href="#prices">See prices</a>
+          </div>
+        </div>
+
+        <div class="hero-demo">
+          <div class="hero-switch" role="group" aria-label="Demo business" hidden>
+            <button type="button" data-biz="bakery" aria-pressed="true">Bakery</button>
+            <button type="button" data-biz="driving" aria-pressed="false">Driving school</button>
+          </div>
+          <div class="demo-frame">
+            <div class="demo-head">
+              <p class="demo-name" data-biz="bakery">Butter &amp; Bloom Bakery</p>
+              <p class="demo-name is-off" data-biz="driving">Kestrel Lane Driving School</p>
+              <p class="demo-count" aria-hidden="true">1 message</p>
+            </div>
+            <div class="stage">
+              <div class="stage-chat" aria-hidden="true"></div>
+              <div class="ticket" data-biz="bakery">
+                <p class="ticket-title">New cake order</p>
+                <dl class="ticket-rows">
+                  <div><dt>Name</dt><dd>Ayanda</dd></div>
+                  <div><dt>Date</dt><dd>Sat 16 January</dd></div>
+                  <div><dt>Size</dt><dd>25 people</dd></div>
+                  <div><dt>Flavour</dt><dd>Vanilla and lemon</dd></div>
+                  <div><dt>Message on cake</dt><dd>Happy 30th Mum</dd></div>
+                </dl>
+              </div>
+              <div class="ticket is-off" data-biz="driving">
+                <p class="ticket-title">New lesson booking</p>
+                <dl class="ticket-rows">
+                  <div><dt>Name</dt><dd>Lwazi</dd></div>
+                  <div><dt>Car</dt><dd>Manual</dd></div>
+                  <div><dt>Licence</dt><dd>Code 08</dd></div>
+                  <div><dt>Learner's</dt><dd>Yes</dd></div>
+                  <div><dt>Preferred time</dt><dd>Weekdays after 17:00</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <p class="hero-note">Demo. Both businesses are made up.</p>
+              <button type="button" class="hero-replay" hidden>Play again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="check" class="band-paper"></section>
     <section id="prices" class="band-white"></section>
     <section id="roomza" class="band-emerald"></section>
