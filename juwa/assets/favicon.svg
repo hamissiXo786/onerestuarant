@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#08291E"/>
+<g transform="translate(200 25)">
+<polygon points="-58,30 -50,27 -40,50 -48,53" fill="#F3F5F0"/>
+<polygon points="-98,46 -46,58 -20,112 -70,98" fill="none" stroke="#F3F5F0" stroke-width="15" stroke-linejoin="miter"/>
+<polygon points="-138,86 -110,84 -92,112 -120,115" fill="#F3F5F0"/>
+<polygon points="-148,150 -100,126 -48,166 -98,177" fill="none" stroke="#F3F5F0" stroke-width="17" stroke-linejoin="miter"/>
+<polygon points="-130,194 -84,180 -58,193 -106,207" fill="#F3F5F0"/>
+<polygon points="-86,215 -66,210 -56,224 -77,227" fill="#F3F5F0"/>
+<polyline points="-12,142 -28,114" fill="none" stroke="#F3F5F0" stroke-width="10"/>
+<polyline points="-12,182 -50,166" fill="none" stroke="#F3F5F0" stroke-width="10"/>
+<polyline points="-12,216 -60,195" fill="none" stroke="#F3F5F0" stroke-width="9"/>
+<polygon points="62,30 54,27 44,50 52,53" fill="#EDB796"/>
+<polygon points="102,46 50,58 24,112 74,98" fill="none" stroke="#EDB796" stroke-width="15" stroke-linejoin="miter"/>
+<polygon points="142,86 114,84 96,112 124,115" fill="#EDB796"/>
+<polygon points="152,150 104,126 52,166 102,177" fill="none" stroke="#EDB796" stroke-width="17" stroke-linejoin="miter"/>
+<polygon points="134,194 88,180 62,193 110,207" fill="#EDB796"/>
+<polygon points="90,215 70,210 60,224 81,227" fill="#EDB796"/>
+<polyline points="16,142 32,114" fill="none" stroke="#EDB796" stroke-width="10"/>
+<polyline points="16,182 54,166" fill="none" stroke="#EDB796" stroke-width="10"/>
+<polyline points="16,216 64,195" fill="none" stroke="#EDB796" stroke-width="9"/>
+<path d="M0 6 L19 34 L4 72 L-4 72 L-19 34 Z M0 25 L-8 36 L0 54 L8 36 Z" fill="#F3F5F0" fill-rule="evenodd"/>
+<path d="M-12 66 V284 A33 33 0 0 1 -78 284 V276" fill="none" stroke="#F3F5F0" stroke-width="17"/>
+<path d="M9 150 H23 V284 C23 322 -6 342 -58 344 C-20 334 9 318 9 284 Z" fill="#F3F5F0"/>
+</g>
+</svg>

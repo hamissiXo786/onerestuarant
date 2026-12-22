@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juwa.co.za/sitemap.xml

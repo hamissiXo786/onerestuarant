@@ -1,0 +1,373 @@
+/* Juwa Innovations: tokens, type, layout and shared parts. */
+
+@font-face {
+  font-family: 'Montserrat Variable';
+  src: url('../assets/fonts/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk Variable';
+  src: url('../assets/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --deep: #08291E;
+  --emerald: #0F4A33;
+  --leaf: #22774F;
+  --paper: #F3F5F0;
+  --white: #FFFFFF;
+  --ink: #14201A;
+  --muted: #4C5B53;
+  --copper: #C47F5B;
+  --copper-light: #EDB796;
+  --gold: #E2B54A;
+
+  /* Angled corners: use as clip-path. Cuts top right and bottom left by 14px. */
+  --cut: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+
+  --font-head: 'Montserrat Variable', 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Hanken Grotesk Variable', 'Hanken Grotesk', 'Segoe UI', Arial, sans-serif;
+
+  --gutter: clamp(20px, 5vw, 56px);
+  --band-space: clamp(64px, 9vw, 128px);
+
+  /* Per band, overridden below on the dark ones. */
+  --soft: var(--muted);
+  --marker: var(--leaf);
+  --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+[hidden] { display: none !important; }
+img, svg { max-width: 100%; }
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1.02; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.06; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.1; }
+
+p, ul, ol { margin: 0 0 1em; }
+p { text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* Gold ring with a deep inner edge, so it reads on both light and dark bands. */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--deep);
+}
+
+/* ---- Layout ---- */
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+section { padding-block: var(--band-space); }
+
+.band-deep, .band-emerald {
+  color: var(--paper);
+  --soft: color-mix(in srgb, var(--paper) 82%, transparent);
+  --marker: var(--copper-light);
+  --rule: color-mix(in srgb, var(--paper) 18%, transparent);
+}
+.band-deep { background: var(--deep); }
+.band-emerald { background: var(--emerald); }
+.band-paper { background: var(--paper); }
+.band-white { background: var(--white); }
+
+/* ---- Buttons ----
+   The shape is drawn on ::before, so the focus ring on the element is never clipped. */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.7rem 1.6rem;
+  border: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: none; }
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  clip-path: var(--cut);
+}
+
+.btn-primary { color: var(--deep); }
+.btn-primary::before { background: var(--gold); }
+.btn-primary:hover::before { background: color-mix(in srgb, var(--gold) 80%, var(--white)); }
+
+/* A 2px ring that follows the cut corners. 0.83px keeps the diagonals the same weight. */
+.btn-line::before {
+  background: currentColor;
+  clip-path: polygon(evenodd,
+    0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px), 0 0,
+    2px 2px, 2px calc(100% - 14.83px), 14.83px calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 14.83px, calc(100% - 14.83px) 2px, 2px 2px);
+}
+.btn-line::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  clip-path: var(--cut);
+}
+.btn-line:hover::after { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+/* ---- Small parts ---- */
+
+/* The faceted leaf from the logo, for list items. */
+ul:has(> .leaf-marker) { padding-left: 0; }
+.leaf-marker {
+  position: relative;
+  padding-left: 1.75rem;
+  list-style: none;
+}
+.leaf-marker::before {
+  content: '';
+  position: absolute;
+  left: 0.3rem;
+  top: 0.34em;
+  width: 0.55rem;
+  height: 0.95rem;
+  background: var(--marker);
+  clip-path: polygon(50% 0, 100% 42%, 61% 100%, 39% 100%, 0 42%);
+  transform: rotate(45deg);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 12px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  background: var(--paper);
+  color: var(--deep);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* ---- Header ---- */
+
+.site-header {
+  background: var(--deep);
+  color: var(--paper);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: clamp(16px, 2.4vw, 28px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  margin-right: auto;
+  font-family: var(--font-head);
+  line-height: 1;
+  text-decoration: none;
+}
+.brand img { width: 2.75rem; height: auto; }
+.brand-name { display: grid; gap: 0.3rem; }
+.brand-name span:first-child {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.085em;
+}
+.brand-name span:last-child {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.175em;
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 36px);
+  margin-right: clamp(0px, 1.6vw, 24px);
+}
+.site-nav a, .header-wa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-nav a:hover, .header-wa:hover { text-decoration: underline; }
+
+.header-wa {
+  flex-wrap: wrap;
+  margin-left: auto;
+  column-gap: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.header-wa span:last-child { color: var(--copper-light); white-space: nowrap; }
+
+@media (max-width: 859px) {
+  .site-nav { gap: 18px; margin-right: 0; }
+}
+@media (max-width: 759px) {
+  .site-nav { display: none; }
+}
+@media (max-width: 479px) {
+  .header-wa {
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+}
+
+/* ---- Footer ---- */
+
+.site-footer {
+  background: var(--deep);
+  color: var(--paper);
+  --soft: color-mix(in srgb, var(--paper) 78%, transparent);
+  font-size: 0.9375rem;
+}
+.site-footer .wrap { padding-block: clamp(40px, 6vw, 64px); }
+.footer-grid {
+  display: grid;
+  gap: 24px;
+  padding-top: clamp(32px, 4vw, 44px);
+  border-top: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
+}
+.footer-grid p { margin: 0; }
+.footer-name {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.footer-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--copper-light);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.footer-small { color: var(--soft); display: grid; gap: 12px; align-content: start; }
+
+@media (min-width: 760px) {
+  .footer-grid { grid-template-columns: 7fr 5fr; column-gap: 48px; }
+}
+
+/* ---- 404 ---- */
+
+.not-found-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.not-found-page main { display: flex; flex: 1; }
+.not-found {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.not-found h1 { max-width: 8em; }
+.not-found p { color: var(--soft); font-size: 1.1875rem; margin-bottom: 2rem; }
+/* Phones: the whole mark sits under the text, in space kept free for it. */
+.not-found { padding-bottom: calc(var(--band-space) + 180px); }
+.not-found-mark {
+  position: absolute;
+  z-index: -1;
+  right: var(--gutter);
+  bottom: 32px;
+  width: 168px;
+  height: auto;
+  opacity: 0.16;
+}
+@media (min-width: 900px) {
+  .not-found { padding-bottom: var(--band-space); }
+  .not-found-mark {
+    right: max(var(--gutter), calc((100% - 1180px) / 2 + var(--gutter)));
+    bottom: 50%;
+    width: min(30vw, 360px);
+    opacity: 0.22;
+    transform: translateY(50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
